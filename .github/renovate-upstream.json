@@ -1,0 +1,61 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": [
+    "custom.regex"
+  ],
+  "dependencyDashboard": {
+    "enabled": false
+  },
+  "automerge": false,
+  "ignoreUnstable": true,
+  "prConcurrentLimit": 3,
+  "separateMajorMinor": false,
+  "branchPrefix": "renovate/upstream-",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^upstream-release\\.txt$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\r?\\n)(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)(?:\\r?\\n|$)"
+      ],
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "criterion",
+      "packageNameTemplate": "criterion-rs/criterion.rs",
+      "versioningTemplate": "semver",
+      "extractVersionTemplate": "^(?:criterion-v|v?)(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)$"
+    }
+  ],
+  "prBodyNotes": [
+    "Merge the named upstream release tag into this PR before merging it.",
+    "Preserve the Sonic JSON changes and run the affected tests before updating downstream pins."
+  ],
+  "baseBranchPatterns": [
+    "release/0.5.1",
+    "release/0.7.0",
+    "release/0.8.2"
+  ],
+  "packageRules": [
+    {
+      "matchBaseBranches": [
+        "release/0.5.1"
+      ],
+      "additionalBranchPrefix": "0.5-",
+      "allowedVersions": "/^0\\.5\\.[0-9]+$/"
+    },
+    {
+      "matchBaseBranches": [
+        "release/0.7.0"
+      ],
+      "additionalBranchPrefix": "0.7-",
+      "allowedVersions": "/^0\\.7\\.[0-9]+$/"
+    },
+    {
+      "matchBaseBranches": [
+        "release/0.8.2"
+      ],
+      "additionalBranchPrefix": "0.8-"
+    }
+  ]
+}
