@@ -395,7 +395,7 @@ fn cargo_target_directory() -> Option<PathBuf> {
                 .args(["metadata", "--format-version", "1"])
                 .output()
                 .ok()?;
-            let metadata: Metadata = serde_json::from_slice(&output.stdout).ok()?;
+            let metadata: Metadata = sonic_rs::from_slice(&output.stdout).ok()?;
             Some(metadata.target_directory)
         })
 }
