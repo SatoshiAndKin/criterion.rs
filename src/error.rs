@@ -1,6 +1,6 @@
 #[cfg(feature = "csv_output")]
 use csv::Error as CsvError;
-use serde_json::Error as SerdeError;
+use sonic_rs::Error as SerdeError;
 use std::error::Error as StdError;
 use std::fmt;
 use std::io;

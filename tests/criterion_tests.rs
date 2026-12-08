@@ -3,7 +3,7 @@ use criterion::SamplingMode;
 use criterion::{
     criterion_group, criterion_main, profiler::Profiler, BatchSize, BenchmarkId, Criterion,
 };
-use serde_json::value::Value;
+use sonic_rs::Value;
 use std::cell::{Cell, RefCell};
 use std::cmp::max;
 use std::fs::File;
@@ -67,7 +67,7 @@ fn verify_file(dir: &PathBuf, path: &str) -> PathBuf {
 fn verify_json(dir: &PathBuf, path: &str) {
     let full_path = verify_file(dir, path);
     let f = File::open(full_path).unwrap();
-    serde_json::from_reader::<File, Value>(f).unwrap();
+    sonic_rs::from_reader::<File, Value>(f).unwrap();
 }
 
 #[cfg(feature = "html_reports")]
