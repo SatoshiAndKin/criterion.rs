@@ -18,7 +18,7 @@ where
         inner,
         path: path.to_owned(),
     })?;
-    let result: A = serde_json::from_str(string.as_str()).map_err(|inner| Error::SerdeError {
+    let result: A = sonic_rs::from_str(string.as_str()).map_err(|inner| Error::SerdeError {
         inner,
         path: path.to_owned(),
     })?;
@@ -58,7 +58,7 @@ where
     D: Serialize,
     P: AsRef<Path>,
 {
-    let buf = serde_json::to_string(&data).map_err(|inner| Error::SerdeError {
+    let buf = sonic_rs::to_string(&data).map_err(|inner| Error::SerdeError {
         path: path.as_ref().to_owned(),
         inner,
     })?;
