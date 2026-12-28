@@ -10,6 +10,10 @@ permissions:
   contents: read
   checks: write
 
+concurrency:
+  group: pr-ci-audit.yml-${{ github.event_name }}-${{ (github.event_name == 'push' && github.ref_type == 'branch' && github.run_attempt == '1' && github.ref) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   security_audit:
     runs-on: ubuntu-latest
